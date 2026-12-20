@@ -138,7 +138,6 @@ document.addEventListener('DOMContentLoaded', function() {
             const ctx = sprite.getContext('2d');
             ctx.scale(2, 2);
             ctx.translate(32, 32);
-            // A single fine stroke and one pair of branches per ray.
             ctx.strokeStyle = '#e6edf3';
             ctx.lineWidth = 1.7;
             ctx.lineCap = 'round';
@@ -149,11 +148,9 @@ document.addEventListener('DOMContentLoaded', function() {
                     x * Math.sin(angle) + y * Math.cos(angle)];
                 ctx.moveTo(0, 0);
                 ctx.lineTo(...point(0, -25));
-                for (const y of [-16]) {
-                    ctx.moveTo(...point(-4, y - 4));
-                    ctx.lineTo(...point(0, y));
-                    ctx.lineTo(...point(4, y - 4));
-                }
+                ctx.moveTo(...point(-4, -20));
+                ctx.lineTo(...point(0, -16));
+                ctx.lineTo(...point(4, -20));
             }
             ctx.stroke();
             return sprite;
@@ -166,7 +163,6 @@ document.addEventListener('DOMContentLoaded', function() {
         let snowPixelRatio = 0;
         let snowMobile = false;
         let snowElapsedTime = 0;
-        // Only opaque surfaces occlude snow; text boxes leave their empty space clear.
         const snowSurfaceSelector = (
             '.card-window, .card-wing, .joyrent-card-inner, .stat, .price-item, ' +
             '.lang-bar, .scroll-down-btn, .contact-btn, .contact-copy-btn'
@@ -190,7 +186,6 @@ document.addEventListener('DOMContentLoaded', function() {
             snowCanvas.height = Math.round(snowHeight * dpr);
             snowContext.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-            // Browser toolbar changes must never randomize existing particles.
             const count = mobile ? 11 : 24;
             if (snowflakes.length > count) snowflakes.length = count;
             while (snowflakes.length < count) {
@@ -214,7 +209,6 @@ document.addEventListener('DOMContentLoaded', function() {
             snowElapsedTime += elapsed;
             snowContext.clearRect(0, 0, snowWidth, snowHeight);
             const canvasTop = snowCanvas.getBoundingClientRect().top;
-            // Read current bounds so scrolling and card reveal animations are respected.
             const obstacles = Array.from(document.querySelectorAll(snowSurfaceSelector)).flatMap(element => {
                 const rect = element.getBoundingClientRect();
                 if (!rect.width || !rect.height || rect.bottom < canvasTop ||
@@ -235,13 +229,10 @@ document.addEventListener('DOMContentLoaded', function() {
                 snowContext.globalAlpha = flake.opacity;
                 snowContext.translate(x, flake.y);
                 snowContext.rotate(flake.angle);
-                // Slightly changing aspect adds the impression of tumbling in depth.
                 snowContext.scale(0.94 + Math.sin(flake.angle) * 0.06, 1);
                 snowContext.drawImage(snowSprite, -flake.size / 2, -flake.size / 2, flake.size, flake.size);
                 snowContext.restore();
             }
-            // Occlude only the covered part of each crystal, following the card's
-            // rounded edge. Its trajectory continues behind the card uninterrupted.
             snowContext.save();
             snowContext.globalCompositeOperation = 'destination-out';
             snowContext.fillStyle = '#000';
