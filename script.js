@@ -164,7 +164,7 @@ document.addEventListener('DOMContentLoaded', function() {
         let snowMobile = false;
         let snowElapsedTime = 0;
         const snowSurfaceSelector = (
-            '.card-window, .card-wing, .joyrent-card-inner, .stat, .price-item, ' +
+            '.card-window, .card-wing, .joyrent-card-inner, .stat, .price-item, .service-card, .service-page-card, ' +
             '.lang-bar, .scroll-down-btn, .contact-btn, .contact-copy-btn'
         );
         let snowFrame = 0;
@@ -238,8 +238,16 @@ document.addEventListener('DOMContentLoaded', function() {
             snowContext.fillStyle = '#000';
             for (const rect of obstacles) {
                 snowContext.beginPath();
-                snowContext.roundRect(rect.left, rect.top, rect.right - rect.left,
-                    rect.bottom - rect.top, rect.radius);
+                snowContext.moveTo(rect.left + rect.radius, rect.top);
+                snowContext.lineTo(rect.right - rect.radius, rect.top);
+                snowContext.quadraticCurveTo(rect.right, rect.top, rect.right, rect.top + rect.radius);
+                snowContext.lineTo(rect.right, rect.bottom - rect.radius);
+                snowContext.quadraticCurveTo(rect.right, rect.bottom, rect.right - rect.radius, rect.bottom);
+                snowContext.lineTo(rect.left + rect.radius, rect.bottom);
+                snowContext.quadraticCurveTo(rect.left, rect.bottom, rect.left, rect.bottom - rect.radius);
+                snowContext.lineTo(rect.left, rect.top + rect.radius);
+                snowContext.quadraticCurveTo(rect.left, rect.top, rect.left + rect.radius, rect.top);
+                snowContext.closePath();
                 snowContext.fill();
             }
             snowContext.restore();

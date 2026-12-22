@@ -1010,6 +1010,8 @@ footer {
     border-top: 1px solid #141414;
     text-align: center;
     background: var(--bg);
+    position: relative;
+    overflow: visible;
 }
 
 .footer-inner {
@@ -1040,6 +1042,7 @@ footer {
     justify-content: center;
     font-size: 12px;
     font-weight: 800;
+    position: relative;
 }
 
 .footer-tagline {
@@ -1048,14 +1051,6 @@ footer {
     font-weight: 500;
     letter-spacing: 0.02em;
     text-align: center;
-}
-footer {
-    position: relative;
-    overflow: visible;
-}
-
-.footer-logo-box {
-    position: relative;
 }
 
 @media (max-width: 1024px) {
