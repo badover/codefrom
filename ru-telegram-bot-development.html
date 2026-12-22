@@ -19,13 +19,79 @@
     <meta property="og:title" content="Разработка Telegram-ботов для бизнеса | CodeFrom">
     <meta property="og:description" content="Разрабатываем Telegram-ботов с функциями под задачи бизнеса, подключаем базы данных и платежи и поддерживаем проекты после запуска.">
     <meta property="og:url" content="https://codefrom.team/ru-telegram-bot-development.html">
-    <meta property="og:image" content="https://codefrom.team/assets/og-image.webp">
+    <meta property="og:image" content="https://codefrom.team/assets/og-image-ru.webp">
     <meta property="og:image:alt" content="CodeFrom">
     <meta property="og:locale" content="ru_RU">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=20261220-seo3">
+    <link rel="stylesheet" href="styles.css?v=20261222-fix4">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "@id": "https://codefrom.team/#organization",
+      "name": "CodeFrom",
+      "url": "https://codefrom.team/",
+      "logo": "https://codefrom.team/favicon.png",
+      "email": "codefromteam@proton.me",
+      "sameAs": [
+        "https://t.me/kaliwhoami",
+        "https://instagram.com/codefromteam"
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer service",
+        "email": "codefromteam@proton.me",
+        "availableLanguage": [
+          "English",
+          "Russian",
+          "Spanish"
+        ]
+      }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "@id": "https://codefrom.team/ru-telegram-bot-development.html#service",
+      "name": "Разработка Telegram-ботов для бизнеса",
+      "serviceType": "Разработка Telegram-ботов",
+      "description": "Разрабатываем Telegram-ботов с функциями под задачи бизнеса, подключаем базы данных и платежи и поддерживаем проекты после запуска.",
+      "url": "https://codefrom.team/ru-telegram-bot-development.html",
+      "provider": {
+        "@id": "https://codefrom.team/#organization"
+      },
+      "offers": {
+        "@type": "Offer",
+        "priceCurrency": "USD",
+        "price": "5",
+        "url": "https://codefrom.team/ru-telegram-bot-development.html",
+        "availability": "https://schema.org/InStock"
+      }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Главная",
+          "item": "https://codefrom.team/ru.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Разработка Telegram-ботов",
+          "item": "https://codefrom.team/ru-telegram-bot-development.html"
+        }
+      ]
+    }
+    </script>
 </head>
 <body class="service-page">
     <header>
@@ -45,7 +111,11 @@
     <main>
         <section class="service-page-hero">
             <div class="container">
-                <a class="service-page-home" href="ru.html">← Главная</a>
+                <nav class="service-page-breadcrumbs" aria-label="Breadcrumb">
+                    <a href="ru.html">Главная</a>
+                    <span class="breadcrumb-sep" aria-hidden="true">/</span>
+                    <span aria-current="page">Разработка Telegram-ботов</span>
+                </nav>
                 <h1>Разработка Telegram-ботов для бизнеса</h1>
                 <p>Нужен Telegram-бот? Команда CodeFrom разработает бота под процессы и функции вашего проекта. При необходимости подключим базы данных и платёжные системы и поможем с поддержкой после запуска.</p>
                 <div class="service-page-actions">
@@ -76,19 +146,211 @@
         <section class="service-page-section" id="work">
             <div class="container">
                 <h2 class="section-title">Примеры Telegram-ботов</h2>
-                <div class="service-page-grid">
-                <article class="service-page-card">
-                    <h3>VoiceVortex</h3>
-                    <p>Telegram-бот для генерации речи на Python; сообщество проекта насчитывает более 23 000 участников.</p>
-                </article>
-                <article class="service-page-card">
-                    <h3>Gecko VPN</h3>
-                    <p>VPN-бот внутри Telegram с поддержкой VLESS и Shadowsocks.</p>
-                </article>
-                <article class="service-page-card">
-                    <h3>MSU Tennis & Padel</h3>
-                    <p>Бот для бронирования кортов с интеграцией платёжного шлюза и баз данных.</p>
-                </article>
+                <div class="projects-grid service-page-work">
+
+                <div class="project-card-slot" data-card="left">
+                    <div class="card-window">
+                        <div class="card-inner-flex">
+                            <div class="card-base">
+                                <div class="project-visual project-visual-padel">
+                                    <div class="phone-frame-wrap">
+                                        <img src="telephone/padel_phone.webp" alt="Telegram-бот MSU Tennis and Padel для бронирования кортов" width="480" height="968" decoding="async" class="phone-realistic-img" loading="lazy">
+                                    </div>
+                                </div>
+                                <div class="project-content">
+                                    <h3 class="project-title">MSU Tennis & Padel</h3>
+                                    <p class="project-desc">Telegram-бот для крупнейшего университета в РФ. Наша команда с нуля выстроила инфраструктуру с простым для восприятия интерфейсом для людей, платежным шлюзом и базами данных.</p>
+                                    <a href="https://t.me/msupadelbot" target="_blank" rel="noopener noreferrer" class="project-btn">
+                                        Запустить бота
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                                            <polyline points="15 3 21 3 21 9"></polyline>
+                                            <line x1="10" y1="14" x2="21" y2="3"></line>
+                                        </svg>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="card-expanded-content">
+                                <div class="drawer-header">
+                                    <span class="drawer-badge">Telegram Бот</span>
+                                    <h4 class="drawer-title">MSU Tennis & Padel: Детализация</h4>
+                                </div>
+                                <div class="drawer-stats">
+                                    <div class="d-stat">
+                                        <span class="d-stat-val">Заказчик</span>
+                                        <span class="d-stat-lbl">Крупнейший университет РФ</span>
+                                    </div>
+                                    <div class="d-stat">
+                                        <span class="d-stat-val">Оплата</span>
+                                        <span class="d-stat-lbl">Интеграция шлюза</span>
+                                    </div>
+                                    <div class="d-stat">
+                                        <span class="d-stat-val">Базы данных</span>
+                                        <span class="d-stat-lbl">Надёжное хранение</span>
+                                    </div>
+                                    <div class="d-stat">
+                                        <span class="d-stat-val">Интерфейс</span>
+                                        <span class="d-stat-lbl">Простой и понятный</span>
+                                    </div>
+                                </div>
+                                <div class="drawer-features">
+                                    <div class="d-feat">
+                                        <div class="d-feat-dot"></div>
+                                        <p><strong>Инфраструктура:</strong> Реализация под ключ для ведущего вуза страны - бэкенд, автоматизация бронирования кортов, онлайн-оплата и базы данных.</p>
+                                    </div>
+                                    <div class="d-feat">
+                                        <div class="d-feat-dot"></div>
+                                        <p><strong>UX/UI:</strong> Простой и отзывчивый интерфейс для мгновенного бронирования кортов и безопасных транзакций.</p>
+                                    </div>
+                                </div>
+                                <div class="drawer-footer">
+                                    <a href="https://t.me/msupadelbot" target="_blank" rel="noopener noreferrer" class="btn">Запустить ↗</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card-slot" data-card="center">
+                    <div class="card-window">
+                        <div class="card-inner-flex">
+                            <div class="card-wing wing-left">
+                                <span class="drawer-badge">Telegram Бот</span>
+                                <h4 class="drawer-title">VoiceVortex</h4>
+                                <div class="drawer-stats">
+                                    <div class="d-stat">
+                                        <span class="d-stat-val">23 000+</span>
+                                        <span class="d-stat-lbl">Участников сообщества</span>
+                                    </div>
+                                    <div class="d-stat">
+                                        <span class="d-stat-val">100%</span>
+                                        <span class="d-stat-lbl">Отказоустойчивость</span>
+                                    </div>
+                                </div>
+                                <div class="drawer-features">
+                                    <div class="d-feat">
+                                        <div class="d-feat-dot"></div>
+                                        <p><strong>Синтез речи:</strong> Масштабируемый бот озвучки уровня ElevenLabs, выдерживающий непрерывные пиковые нагрузки.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="card-base">
+                                <div class="project-visual project-visual-vortex">
+                                    <div class="phone-frame-wrap">
+                                        <img src="telephone/vortex_phone.webp" alt="Telegram-бот VoiceVortex для генерации речи" width="480" height="968" decoding="async" class="phone-realistic-img" loading="lazy">
+                                    </div>
+                                </div>
+                                <div class="project-content">
+                                    <h3 class="project-title">VoiceVortex Bot</h3>
+                                    <p class="project-desc">Telegram-бот генерации речи с аудиторией свыше 23 000 активных участников.</p>
+                                    <a href="https://t.me/VoiceVortexBot" target="_blank" rel="noopener noreferrer" class="project-btn">
+                                        Запустить бота
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                                            <polyline points="15 3 21 3 21 9"></polyline>
+                                            <line x1="10" y1="14" x2="21" y2="3"></line>
+                                        </svg>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="card-wing wing-right">
+                                <span class="drawer-badge">Характеристики</span>
+                                <h4 class="drawer-title">Стек</h4>
+                                <div class="drawer-stats">
+                                    <div class="d-stat">
+                                        <span class="d-stat-val">Язык</span>
+                                        <span class="d-stat-lbl">Python</span>
+                                    </div>
+                                    <div class="d-stat">
+                                        <span class="d-stat-val">С нуля</span>
+                                        <span class="d-stat-lbl">Под ключ</span>
+                                    </div>
+                                </div>
+                                <div class="drawer-features">
+                                    <div class="d-feat">
+                                        <div class="d-feat-dot"></div>
+                                        <p><strong>Точно в срок:</strong> Строгое соблюдение дедлайнов и персональные условия для каждого клиента.</p>
+                                    </div>
+                                </div>
+                                <div class="drawer-footer">
+                                    <a href="https://t.me/VoiceVortexBot" target="_blank" rel="noopener noreferrer" class="btn">Попробовать ↗</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card-slot" data-card="right">
+                    <div class="card-window">
+                        <div class="card-inner-flex">
+                            <div class="card-expanded-content">
+                                <div class="drawer-header">
+                                    <span class="drawer-badge">VPN Инфраструктура</span>
+                                    <h4 class="drawer-title">Gecko VPN: Детализация</h4>
+                                </div>
+                                <div class="drawer-stats">
+                                    <div class="d-stat">
+                                        <span class="d-stat-val">1000+</span>
+                                        <span class="d-stat-lbl">Подключений в день</span>
+                                    </div>
+                                    <div class="d-stat">
+                                        <span class="d-stat-val">Секунды</span>
+                                        <span class="d-stat-lbl">Подключение в 1 клик</span>
+                                    </div>
+                                    <div class="d-stat">
+                                        <span class="d-stat-val">Архитектура</span>
+                                        <span class="d-stat-lbl">С нуля</span>
+                                    </div>
+                                    <div class="d-stat">
+                                        <span class="d-stat-val">No-Log</span>
+                                        <span class="d-stat-lbl">Строго без логов</span>
+                                    </div>
+                                </div>
+                                <div class="drawer-features">
+                                    <div class="d-feat">
+                                        <div class="d-feat-dot"></div>
+                                        <p><strong>Внутри Telegram:</strong> Полная интеграция с платформой Telegram - никаких лишних сторонних клиентов.</p>
+                                    </div>
+                                    <div class="d-feat">
+                                        <div class="d-feat-dot"></div>
+                                        <p><strong>Протоколы:</strong> VLESS, Shadowsocks для максимальной скорости и обхода блокировок.</p>
+                                    </div>
+                                    <div class="d-feat">
+                                        <div class="d-feat-dot"></div>
+                                        <p><strong>Бэкенд:</strong> Отказоустойчивая кластерная серверная инфраструктура.</p>
+                                    </div>
+                                </div>
+                                <div class="drawer-footer">
+                                    <a href="https://t.me/geckovless_bot" target="_blank" rel="noopener noreferrer" class="btn">Запустить ↗</a>
+                                </div>
+                            </div>
+
+                            <div class="card-base">
+                                <div class="project-visual project-visual-vpn">
+                                    <div class="phone-frame-wrap">
+                                        <img src="telephone/vpn_phone.webp" alt="Telegram-бот Gecko VPN" width="480" height="968" decoding="async" class="phone-realistic-img" loading="lazy">
+                                    </div>
+                                </div>
+                                <div class="project-content">
+                                    <h3 class="project-title">Gecko VPN Bot</h3>
+                                    <p class="project-desc">Быстрый VPN без логов прямо в Telegram. Подключение по VLESS за секунды без установки приложений.</p>
+                                    <a href="https://t.me/geckovless_bot" target="_blank" rel="noopener noreferrer" class="project-btn">
+                                        Запустить бота
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                                            <polyline points="15 3 21 3 21 9"></polyline>
+                                            <line x1="10" y1="14" x2="21" y2="3"></line>
+                                        </svg>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
                 </div>
             </div>
         </section>
@@ -107,8 +369,25 @@
                 <h2>Связаться с CodeFrom</h2>
                 <p class="contact-subtitle">Связаться с командой</p>
                 <div class="contact-buttons-row">
-                    <a class="contact-btn telegram-btn" href="https://t.me/kaliwhoami" target="_blank" rel="noopener noreferrer">Telegram: @kaliwhoami</a>
-                    <a class="contact-btn" href="mailto:codefromteam@proton.me">Email: codefromteam@proton.me</a>
+                    <a class="contact-btn telegram-btn" href="https://t.me/kaliwhoami" target="_blank" rel="noopener noreferrer">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.14.18-.357.295-.6.295-.002 0-.003 0-.005 0l.213-3.054 5.56-5.022c.24-.213-.054-.334-.373-.121l-6.869 4.326-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.828.942z"/>
+                    </svg>
+                    Telegram: @kaliwhoami
+                </a>
+                    <a class="contact-btn instagram-btn" href="https://instagram.com/codefromteam" target="_blank" rel="noopener noreferrer">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                    </svg>
+                    Instagram: @codefromteam
+                </a>
+                    <a class="contact-btn" href="mailto:codefromteam@proton.me">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                        <polyline points="22,6 12,13 2,6"></polyline>
+                    </svg>
+                    Email: codefromteam@proton.me
+                </a>
                 </div>
                 <p class="service-page-related"><a href="ru-website-development.html">Разработка сайтов</a></p>
             </div>
@@ -118,8 +397,16 @@
         <div class="container footer-inner">
             <a class="footer-logo" href="ru.html"><span class="footer-logo-box">&lt;/&gt;</span><span>CodeFrom</span></a>
             <p class="footer-tagline">Разрабатываем Telegram-ботов с функциями под задачи бизнеса, подключаем базы данных и платежи и поддерживаем проекты после запуска.</p>
+            <nav class="footer-nav" aria-label="Footer">
+                <a href="ru-website-development.html">Разработка сайтов</a>
+                <a href="ru-telegram-bot-development.html">Разработка Telegram-ботов</a>
+                <span class="footer-nav-sep" aria-hidden="true"></span>
+                <a href="telegram-bot-development.html" hreflang="en">EN</a>
+                <a href="ru-telegram-bot-development.html" hreflang="ru">RU</a>
+                <a href="es-bots-telegram.html" hreflang="es">ES</a>
+            </nav>
         </div>
     </footer>
-    <script src="script.js?v=20261220-seo3"></script>
+    <script src="script.js?v=20261222-fix4"></script>
 </body>
 </html>

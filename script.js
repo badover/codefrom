@@ -1,29 +1,21 @@
 document.addEventListener('DOMContentLoaded', function() {
 
-    
+
     (function initLanguageDetect() {
         if (sessionStorage.getItem('cf_lang_checked')) return;
         sessionStorage.setItem('cf_lang_checked', '1');
 
-        const path = window.location.pathname.toLowerCase();
+        const file = (window.location.pathname.toLowerCase().split('/').pop() || 'index.html');
+        if (file !== 'index.html') return;
+
         const navLang = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
-        const isRu = navLang.startsWith('ru');
-        const isEs = navLang.startsWith('es');
+        const detected = navLang.startsWith('ru') ? 'ru' : (navLang.startsWith('es') ? 'es' : 'en');
+        if (detected === 'en') return;
 
-        const isRuPage = path.endsWith('/ru.html') || path.includes('/ru.html');
-        const isEsPage = path.endsWith('/es.html') || path.includes('/es.html');
-        const isEnPage = !isRuPage && !isEsPage;
-
-        if (isRu && !isRuPage) {
-            window.location.replace('ru.html');
-        } else if (isEs && !isEsPage) {
-            window.location.replace('es.html');
-        } else if (!isRu && !isEs && !isEnPage) {
-            window.location.replace('index.html');
-        }
+        window.location.replace((detected === 'ru' ? 'ru.html' : 'es.html') + window.location.hash);
     })();
 
-    
+
     const langBar = document.getElementById('langBar');
     const langGlobe = document.getElementById('langGlobe');
 
@@ -40,7 +32,7 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    
+
     function scrollToTarget(targetEl) {
         if (!targetEl) return;
         const windowH = window.innerHeight;
@@ -82,7 +74,7 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
-    
+
     function copyText(text) {
         if (navigator.clipboard && window.isSecureContext) {
             return navigator.clipboard.writeText(text);
@@ -120,6 +112,44 @@ document.addEventListener('DOMContentLoaded', function() {
             }).catch(() => {});
         });
     }
+
+
+    (function initProjectVideos() {
+        const videos = document.querySelectorAll('.joyrent-video-wrap video');
+        if (!videos.length) return;
+        const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const safePlay = video => {
+            const playPromise = video.play();
+            if (playPromise && typeof playPromise.catch === 'function') playPromise.catch(() => {});
+        };
+        const updateVisibilityPlayback = () => {
+            videos.forEach(video => {
+                if (motionQuery.matches || document.hidden || !video.dataset.inView) {
+                    video.pause();
+                } else {
+                    safePlay(video);
+                }
+            });
+        };
+        if (!('IntersectionObserver' in window)) {
+            videos.forEach(safePlay);
+            return;
+        }
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                const video = entry.target;
+                video.dataset.inView = entry.isIntersecting ? '1' : '';
+                if (entry.isIntersecting && !motionQuery.matches) {
+                    safePlay(video);
+                } else {
+                    video.pause();
+                }
+            });
+        }, { rootMargin: '120px' });
+        videos.forEach(video => observer.observe(video));
+        document.addEventListener('visibilitychange', updateVisibilityPlayback);
+        if (motionQuery.addEventListener) motionQuery.addEventListener('change', updateVisibilityPlayback);
+    })();
 
 
     (function initSnow() {
@@ -169,6 +199,32 @@ document.addEventListener('DOMContentLoaded', function() {
         );
         let snowFrame = 0;
         let snowPreviousTime = 0;
+        let snowObstacles = [];
+        let snowObstaclesDirty = true;
+        let snowLastObstacleUpdate = 0;
+        let snowScrollFrame = 0;
+
+        function updateSnowObstacles(now) {
+            const canvasRect = snowCanvas.getBoundingClientRect();
+            const canvasTop = canvasRect.top;
+            snowObstacles = [];
+            const elements = document.querySelectorAll(snowSurfaceSelector);
+            for (const element of elements) {
+                const rect = element.getBoundingClientRect();
+                if (!rect.width || !rect.height || rect.bottom < canvasTop ||
+                    rect.top > canvasTop + snowHeight) continue;
+                const radius = parseFloat(getComputedStyle(element).borderTopLeftRadius) || 0;
+                snowObstacles.push({
+                    left: rect.left - canvasRect.left,
+                    right: rect.right - canvasRect.left,
+                    top: rect.top - canvasTop,
+                    bottom: rect.bottom - canvasTop,
+                    radius
+                });
+            }
+            snowLastObstacleUpdate = now;
+            snowObstaclesDirty = false;
+        }
 
         function resizeSnow() {
             const rect = snowCanvas.getBoundingClientRect();
@@ -185,6 +241,7 @@ document.addEventListener('DOMContentLoaded', function() {
             snowCanvas.width = Math.round(snowWidth * dpr);
             snowCanvas.height = Math.round(snowHeight * dpr);
             snowContext.setTransform(dpr, 0, 0, dpr, 0, 0);
+            snowObstaclesDirty = true;
 
             const count = mobile ? 11 : 24;
             if (snowflakes.length > count) snowflakes.length = count;
@@ -208,15 +265,9 @@ document.addEventListener('DOMContentLoaded', function() {
             snowPreviousTime = time;
             snowElapsedTime += elapsed;
             snowContext.clearRect(0, 0, snowWidth, snowHeight);
-            const canvasTop = snowCanvas.getBoundingClientRect().top;
-            const obstacles = Array.from(document.querySelectorAll(snowSurfaceSelector)).flatMap(element => {
-                const rect = element.getBoundingClientRect();
-                if (!rect.width || !rect.height || rect.bottom < canvasTop ||
-                    rect.top > canvasTop + snowHeight) return [];
-                const radius = parseFloat(getComputedStyle(element).borderTopLeftRadius) || 0;
-                return [{ left: rect.left, right: rect.right,
-                    top: rect.top - canvasTop, bottom: rect.bottom - canvasTop, radius }];
-            });
+            if (snowObstaclesDirty || time - snowLastObstacleUpdate > 250) {
+                updateSnowObstacles(time);
+            }
             for (const flake of snowflakes) {
                 flake.y += flake.speed * elapsed * (snowMobile ? 0.8 : 1);
                 flake.angle += flake.spin * elapsed * (snowMobile ? 0.4 : 1);
@@ -236,7 +287,7 @@ document.addEventListener('DOMContentLoaded', function() {
             snowContext.save();
             snowContext.globalCompositeOperation = 'destination-out';
             snowContext.fillStyle = '#000';
-            for (const rect of obstacles) {
+            for (const rect of snowObstacles) {
                 snowContext.beginPath();
                 snowContext.moveTo(rect.left + rect.radius, rect.top);
                 snowContext.lineTo(rect.right - rect.radius, rect.top);
@@ -261,12 +312,25 @@ document.addEventListener('DOMContentLoaded', function() {
             snowCanvas.hidden = snowMotion.matches;
             if (!snowMotion.matches && !document.hidden) {
                 resizeSnow();
+                snowObstaclesDirty = true;
                 snowFrame = requestAnimationFrame(drawSnow);
             }
         }
 
-        window.addEventListener('resize', resizeSnow, { passive: true });
-        if ('ResizeObserver' in window) new ResizeObserver(resizeSnow).observe(snowCanvas);
+        function handleSnowResize() {
+            resizeSnow();
+            snowObstaclesDirty = true;
+        }
+
+        window.addEventListener('resize', handleSnowResize, { passive: true });
+        if ('ResizeObserver' in window) new ResizeObserver(handleSnowResize).observe(snowCanvas);
+        window.addEventListener('scroll', () => {
+            if (snowScrollFrame) return;
+            snowScrollFrame = requestAnimationFrame(() => {
+                snowScrollFrame = 0;
+                snowObstaclesDirty = true;
+            });
+        }, { passive: true });
         snowMotion.addEventListener('change', syncSnow);
         document.addEventListener('visibilitychange', syncSnow);
         syncSnow();
