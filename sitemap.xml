@@ -3,7 +3,7 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
     <url>
         <loc>https://codefrom.team/</loc>
-        <lastmod>2026-12-23</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>monthly</changefreq>
         <priority>1.0</priority>
         <xhtml:link rel="alternate" hreflang="en" href="https://codefrom.team/" />
@@ -13,7 +13,7 @@
     </url>
     <url>
         <loc>https://codefrom.team/ru.html</loc>
-        <lastmod>2026-12-23</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.9</priority>
         <xhtml:link rel="alternate" hreflang="en" href="https://codefrom.team/" />
@@ -23,7 +23,7 @@
     </url>
     <url>
         <loc>https://codefrom.team/es.html</loc>
-        <lastmod>2026-12-23</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.9</priority>
         <xhtml:link rel="alternate" hreflang="en" href="https://codefrom.team/" />
@@ -33,7 +33,7 @@
     </url>
     <url>
         <loc>https://codefrom.team/website-development.html</loc>
-        <lastmod>2026-12-23</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <xhtml:link rel="alternate" hreflang="en" href="https://codefrom.team/website-development.html" />
         <xhtml:link rel="alternate" hreflang="ru" href="https://codefrom.team/ru-website-development.html" />
         <xhtml:link rel="alternate" hreflang="es" href="https://codefrom.team/es-desarrollo-web.html" />
@@ -41,7 +41,7 @@
     </url>
     <url>
         <loc>https://codefrom.team/ru-website-development.html</loc>
-        <lastmod>2026-12-23</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <xhtml:link rel="alternate" hreflang="en" href="https://codefrom.team/website-development.html" />
         <xhtml:link rel="alternate" hreflang="ru" href="https://codefrom.team/ru-website-development.html" />
         <xhtml:link rel="alternate" hreflang="es" href="https://codefrom.team/es-desarrollo-web.html" />
@@ -49,7 +49,7 @@
     </url>
     <url>
         <loc>https://codefrom.team/es-desarrollo-web.html</loc>
-        <lastmod>2026-12-23</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <xhtml:link rel="alternate" hreflang="en" href="https://codefrom.team/website-development.html" />
         <xhtml:link rel="alternate" hreflang="ru" href="https://codefrom.team/ru-website-development.html" />
         <xhtml:link rel="alternate" hreflang="es" href="https://codefrom.team/es-desarrollo-web.html" />
@@ -57,7 +57,7 @@
     </url>
     <url>
         <loc>https://codefrom.team/telegram-bot-development.html</loc>
-        <lastmod>2026-12-23</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <xhtml:link rel="alternate" hreflang="en" href="https://codefrom.team/telegram-bot-development.html" />
         <xhtml:link rel="alternate" hreflang="ru" href="https://codefrom.team/ru-telegram-bot-development.html" />
         <xhtml:link rel="alternate" hreflang="es" href="https://codefrom.team/es-bots-telegram.html" />
@@ -65,7 +65,7 @@
     </url>
     <url>
         <loc>https://codefrom.team/ru-telegram-bot-development.html</loc>
-        <lastmod>2026-12-23</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <xhtml:link rel="alternate" hreflang="en" href="https://codefrom.team/telegram-bot-development.html" />
         <xhtml:link rel="alternate" hreflang="ru" href="https://codefrom.team/ru-telegram-bot-development.html" />
         <xhtml:link rel="alternate" hreflang="es" href="https://codefrom.team/es-bots-telegram.html" />
@@ -73,7 +73,7 @@
     </url>
     <url>
         <loc>https://codefrom.team/es-bots-telegram.html</loc>
-        <lastmod>2026-12-23</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <xhtml:link rel="alternate" hreflang="en" href="https://codefrom.team/telegram-bot-development.html" />
         <xhtml:link rel="alternate" hreflang="ru" href="https://codefrom.team/ru-telegram-bot-development.html" />
         <xhtml:link rel="alternate" hreflang="es" href="https://codefrom.team/es-bots-telegram.html" />

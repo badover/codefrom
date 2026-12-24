@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Desarrollo web para empresas y bots de Telegram | CodeFrom</title>
+    <title>Desarrollo web y bots de Telegram para empresas | CodeFrom</title>
     <link rel="icon" type="image/x-icon" href="favicon.ico">
-    <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
+    <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
     <link rel="apple-touch-icon" href="favicon.png">
     <link rel="canonical" href="https://codefrom.team/es.html">
     <link rel="alternate" hreflang="es" href="https://codefrom.team/es.html">
@@ -13,13 +13,14 @@
     <link rel="alternate" hreflang="ru" href="https://codefrom.team/ru.html">
     <link rel="alternate" hreflang="x-default" href="https://codefrom.team/">
 
-    <meta name="description" content="CodeFrom desarrolla sitios web adaptables para empresas, landing pages y bots personalizados de Telegram. Consulta proyectos, precios iniciales y contacto.">
+    <meta name="description" content="Sitios web desde $20 y bots de Telegram a medida desde $5. Explora los proyectos de CodeFrom, compara los servicios y cuéntanos tu idea.">
+    <meta name="robots" content="max-image-preview:large">
     <meta name="theme-color" content="#060606">
 
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="CodeFrom">
-    <meta property="og:title" content="Desarrollo web para empresas y bots de Telegram | CodeFrom">
-    <meta property="og:description" content="CodeFrom desarrolla sitios web adaptables para empresas, landing pages y bots personalizados de Telegram. Consulta proyectos, precios iniciales y contacto.">
+    <meta property="og:title" content="Desarrollo web y bots de Telegram para empresas | CodeFrom">
+    <meta property="og:description" content="Sitios web desde $20 y bots de Telegram a medida desde $5. Explora los proyectos de CodeFrom, compara los servicios y cuéntanos tu idea.">
     <meta property="og:url" content="https://codefrom.team/es.html">
     <meta property="og:image" content="https://codefrom.team/assets/og-image-es.webp">
     <meta property="og:image:width" content="1200">
@@ -37,10 +38,12 @@
     {
       "@context": "https://schema.org",
       "@type": "WebSite",
+      "@id": "https://codefrom.team/#website",
       "name": "CodeFrom",
       "alternateName": ["CodeFrom Team", "codefrom.team"],
-      "url": "https://codefrom.team/es.html",
-      "description": "CodeFrom desarrolla sitios web adaptables para empresas, landing pages y bots personalizados de Telegram. Consulta proyectos, precios iniciales y contacto."
+      "url": "https://codefrom.team/",
+      "inLanguage": ["en", "ru", "es"],
+      "publisher": {"@id": "https://codefrom.team/#organization"}
     }
     </script>
     <script type="application/ld+json">
@@ -68,6 +71,23 @@
       }
     }
     </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "@id": "https://codefrom.team/es.html#webpage",
+      "url": "https://codefrom.team/es.html",
+      "name": "Desarrollo web y bots de Telegram para empresas | CodeFrom",
+      "description": "Sitios web desde $20 y bots de Telegram a medida desde $5. Explora los proyectos de CodeFrom, compara los servicios y cuéntanos tu idea.",
+      "inLanguage": "es",
+      "isPartOf": {
+        "@id": "https://codefrom.team/#website"
+      },
+      "mainEntity": {
+        "@id": "https://codefrom.team/#organization"
+      }
+    }
+    </script>
 </head>
 <body>
 
@@ -81,7 +101,7 @@
             <div class="lang-bar" id="langBar">
                 <div class="lang-slider">
                     <a href="ru.html" class="lang-unit lang-opt" data-lang="ru">ru</a>
-                    <a href="index.html" class="lang-unit lang-opt" data-lang="en">en</a>
+                    <a href="./" class="lang-unit lang-opt" data-lang="en">en</a>
                     <a href="es.html" class="lang-unit lang-opt active" data-lang="es">es</a>
                 </div>
                 <button class="lang-unit lang-trigger" id="langGlobe" type="button" aria-label="Cambiar idioma">
@@ -96,6 +116,7 @@
     </header>
 
 
+    <main>
     <section class="hero" id="hero">
         <div class="container">
             <h1>Desarrollo de sitios web y bots de Telegram para empresas</h1>
@@ -135,7 +156,7 @@
                     <h3>Desarrollo web</h3>
                     <p>Sitios web y landing pages adaptables, con diseño personalizado e integraciones.</p>
                     <div class="service-links">
-                        <a class="btn" href="es-desarrollo-web.html">Ver servicio</a>
+                        <a class="btn" href="es-desarrollo-web.html">Sitios web</a>
                         <a class="service-contact-link" href="#contact">Consultar</a>
                     </div>
                 </article>
@@ -143,7 +164,7 @@
                     <h3>Bots de Telegram</h3>
                     <p>Bots de Telegram personalizados según las funciones del proyecto, con soporte tras el lanzamiento.</p>
                     <div class="service-links">
-                        <a class="btn" href="es-bots-telegram.html">Ver servicio</a>
+                        <a class="btn" href="es-bots-telegram.html">Bots de Telegram</a>
                         <a class="service-contact-link" href="#contact">Consultar</a>
                     </div>
                 </article>
@@ -448,7 +469,7 @@
                 <div class="project-joyrent-card">
                     <div class="joyrent-card-inner">
                         <div class="joyrent-video-wrap">
-                            <video loop muted playsinline preload="metadata" poster="assets/joyrent-poster.webp">
+                            <video loop muted playsinline preload="none" poster="assets/joyrent-poster.webp">
                                 <source src="assets/joyrent.mp4" type="video/mp4">
                             </video>
                         </div>
@@ -578,6 +599,7 @@
     </section>
 
 
+    </main>
     <footer>
 
         <div class="container footer-inner">
@@ -592,13 +614,13 @@
                 <a href="es-desarrollo-web.html">Desarrollo web</a>
                 <a href="es-bots-telegram.html">Desarrollo de bots de Telegram</a>
                 <span class="footer-nav-sep" aria-hidden="true"></span>
-                <a href="index.html" hreflang="en">EN</a>
+                <a href="./" hreflang="en">EN</a>
                 <a href="ru.html" hreflang="ru">RU</a>
                 <a href="es.html" hreflang="es">ES</a>
             </nav>
         </div>
     </footer>
 
-    <script src="script.js?v=20261222-fix4"></script>
+    <script src="script.js?v=20261224-snow"></script>
 </body>
 </html>

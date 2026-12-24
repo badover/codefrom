@@ -1,21 +1,4 @@
 document.addEventListener('DOMContentLoaded', function() {
-
-
-    (function initLanguageDetect() {
-        if (sessionStorage.getItem('cf_lang_checked')) return;
-        sessionStorage.setItem('cf_lang_checked', '1');
-
-        const file = (window.location.pathname.toLowerCase().split('/').pop() || 'index.html');
-        if (file !== 'index.html') return;
-
-        const navLang = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
-        const detected = navLang.startsWith('ru') ? 'ru' : (navLang.startsWith('es') ? 'es' : 'en');
-        if (detected === 'en') return;
-
-        window.location.replace((detected === 'ru' ? 'ru.html' : 'es.html') + window.location.hash);
-    })();
-
-
     const langBar = document.getElementById('langBar');
     const langGlobe = document.getElementById('langGlobe');
 
@@ -162,32 +145,52 @@ document.addEventListener('DOMContentLoaded', function() {
         if (!snowContext) return;
         document.body.appendChild(snowCanvas);
 
-        function createSnowSprite() {
+        // Cache small, soft grains and a few larger six-fold ice crystals.
+        function createSnowSprite(crystal) {
             const sprite = document.createElement('canvas');
-            sprite.width = sprite.height = 128;
+            sprite.width = sprite.height = crystal ? 64 : 16;
             const ctx = sprite.getContext('2d');
-            ctx.scale(2, 2);
-            ctx.translate(32, 32);
-            ctx.strokeStyle = '#e6edf3';
-            ctx.lineWidth = 1.7;
-            ctx.lineCap = 'round';
-            ctx.beginPath();
-            for (let arm = 0; arm < 6; arm++) {
-                const angle = arm * Math.PI / 3;
-                const point = (x, y) => [x * Math.cos(angle) - y * Math.sin(angle),
-                    x * Math.sin(angle) + y * Math.cos(angle)];
-                ctx.moveTo(0, 0);
-                ctx.lineTo(...point(0, -25));
-                ctx.moveTo(...point(-4, -20));
-                ctx.lineTo(...point(0, -16));
-                ctx.lineTo(...point(4, -20));
+            ctx.translate(sprite.width / 2, sprite.height / 2);
+            if (!crystal) {
+                ctx.scale(0.65 + Math.random() * 0.35, 1);
+                const glow = ctx.createRadialGradient(0, 0, 0, 0, 0, 8);
+                glow.addColorStop(0, '#f4f8ff');
+                glow.addColorStop(0.2 + Math.random() * 0.35, 'rgba(230,239,250,0.75)');
+                glow.addColorStop(1, 'rgba(216,230,245,0)');
+                ctx.fillStyle = glow;
+                ctx.fillRect(-8, -8, 16, 16);
+                return sprite;
             }
-            ctx.stroke();
+
+            const branches = [6 + Math.random() * 5, 15 + Math.random() * 4];
+            const lengths = [5 + Math.random() * 5, 4 + Math.random() * 3];
+            const width = 2.2 + Math.random() * 0.8;
+            ctx.strokeStyle = '#e3eef9';
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            for (let arm = 0; arm < 6; arm++) {
+                ctx.rotate(Math.PI / 3);
+                ctx.lineWidth = width;
+                ctx.beginPath();
+                ctx.moveTo(0, 0);
+                ctx.lineTo(0, 25 + Math.random() * 5);
+                ctx.stroke();
+                ctx.lineWidth = width * 0.75;
+                ctx.beginPath();
+                branches.forEach((start, i) => {
+                    const length = lengths[i] * (0.85 + Math.random() * 0.3);
+                    ctx.moveTo(-length, start + length * 0.8);
+                    ctx.lineTo(0, start);
+                    ctx.lineTo(length, start + length * 0.8);
+                });
+                ctx.stroke();
+            }
             return sprite;
         }
 
-        const snowSprite = createSnowSprite();
-        let snowflakes = [];
+        const grains = Array.from({ length: 5 }, () => createSnowSprite(false));
+        const crystals = Array.from({ length: 9 }, () => createSnowSprite(true));
+        const snowflakes = [];
         let snowWidth = 0;
         let snowHeight = 0;
         let snowPixelRatio = 0;
@@ -219,7 +222,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     right: rect.right - canvasRect.left,
                     top: rect.top - canvasTop,
                     bottom: rect.bottom - canvasTop,
-                    radius
+                    radius: Math.min(radius, rect.width / 2, rect.height / 2)
                 });
             }
             snowLastObstacleUpdate = now;
@@ -243,18 +246,23 @@ document.addEventListener('DOMContentLoaded', function() {
             snowContext.setTransform(dpr, 0, 0, dpr, 0, 0);
             snowObstaclesDirty = true;
 
-            const count = mobile ? 11 : 24;
+            const count = Math.min(mobile ? 42 : 110, Math.max(20, Math.round(snowWidth * snowHeight / (mobile ? 8200 : 11000))));
             if (snowflakes.length > count) snowflakes.length = count;
             while (snowflakes.length < count) {
-                const depth = Math.random();
+                const crystal = snowflakes.length % 5 === 2;
+                const sprites = crystal ? crystals : grains;
+                const depth = crystal ? 0.6 + Math.random() * 0.4 : Math.random();
                 snowflakes.push({
+                    sprite: sprites[Math.floor(Math.random() * sprites.length)],
                     x: Math.random(),
-                    y: Math.random() * snowHeight,
-                    size: 26 + depth * 8,
-                    speed: 8 + depth * 10,
-                    opacity: 0.4 + depth * 0.25,
+                    y: Math.random(),
+                    depth,
+                    size: crystal ? 19 + Math.random() * 10 : 3 + depth * depth * 5,
+                    speed: (13 + depth * 28) * (0.8 + Math.random() * 0.4),
+                    opacity: crystal ? 0.32 + Math.random() * 0.23 : 0.21 + depth * 0.42,
                     angle: Math.random() * Math.PI * 2,
-                    spin: (Math.random() - 0.5) * 0.24,
+                    spin: (Math.random() - 0.5) * 0.85,
+                    sway: 0.6 + Math.random() * 0.9,
                     phase: Math.random() * Math.PI * 2
                 });
             }
@@ -268,20 +276,28 @@ document.addEventListener('DOMContentLoaded', function() {
             if (snowObstaclesDirty || time - snowLastObstacleUpdate > 250) {
                 updateSnowObstacles(time);
             }
+            // Shared gusts carry the whole field, with individual flutter at each depth.
+            const wind = 4 + 10 * Math.sin(snowElapsedTime * 0.38) + 4 * Math.sin(snowElapsedTime * 0.91);
+            const dt = elapsed * (snowMobile ? 0.8 : 1);
             for (const flake of snowflakes) {
-                flake.y += flake.speed * elapsed * (snowMobile ? 0.8 : 1);
-                flake.angle += flake.spin * elapsed * (snowMobile ? 0.4 : 1);
-                if (flake.y > snowHeight + flake.size) flake.y = -flake.size;
-                const radius = flake.size / 2;
-                const drift = Math.sin(snowElapsedTime / (snowMobile ? 5 : 3) + flake.phase) * (snowMobile ? 2.5 : 7);
-                const inset = radius + 10;
-                const x = inset + flake.x * Math.max(0, snowWidth - 2 * inset) + drift;
+                const flutter = Math.sin(snowElapsedTime * flake.sway + flake.phase);
+                const size = flake.size * (snowMobile ? 0.9 : 1);
+                const width = snowWidth + size;
+                const height = snowHeight + size;
+                flake.x += (wind + flutter * 12) * (0.35 + flake.depth) * dt / width;
+                flake.x -= Math.floor(flake.x);
+                flake.y += flake.speed * (1 - 0.12 * flutter * flutter) * dt / height;
+                if (flake.y >= 1) {
+                    flake.y -= 1;
+                    flake.x = Math.random();
+                }
+                flake.angle += (flake.spin + 0.15 * flutter) * dt;
                 snowContext.save();
-                snowContext.globalAlpha = flake.opacity;
-                snowContext.translate(x, flake.y);
+                snowContext.globalAlpha = flake.opacity * (0.9 + 0.1 * flutter);
+                snowContext.translate(flake.x * width - size / 2, flake.y * height - size / 2);
                 snowContext.rotate(flake.angle);
-                snowContext.scale(0.94 + Math.sin(flake.angle) * 0.06, 1);
-                snowContext.drawImage(snowSprite, -flake.size / 2, -flake.size / 2, flake.size, flake.size);
+                snowContext.scale(0.84 + 0.16 * flutter, 1);
+                snowContext.drawImage(flake.sprite, -size / 2, -size / 2, size, size);
                 snowContext.restore();
             }
             snowContext.save();
@@ -313,7 +329,7 @@ document.addEventListener('DOMContentLoaded', function() {
             if (!snowMotion.matches && !document.hidden) {
                 resizeSnow();
                 snowObstaclesDirty = true;
-                snowFrame = requestAnimationFrame(drawSnow);
+                drawSnow(0);
             }
         }
 

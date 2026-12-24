@@ -4,20 +4,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Custom Telegram Bot Development | CodeFrom</title>
-    <meta name="description" content="CodeFrom develops custom Telegram bots for business workflows, with tailored features and post-launch support. View projects and starting prices.">
+    <meta name="description" content="Custom Telegram bots from $5 for bookings, payments and database integration. See how CodeFrom built a sports booking bot and a voice generator.">
     <link rel="canonical" href="https://codefrom.team/telegram-bot-development.html">
     <link rel="alternate" hreflang="en" href="https://codefrom.team/telegram-bot-development.html">
     <link rel="alternate" hreflang="ru" href="https://codefrom.team/ru-telegram-bot-development.html">
     <link rel="alternate" hreflang="es" href="https://codefrom.team/es-bots-telegram.html">
     <link rel="alternate" hreflang="x-default" href="https://codefrom.team/telegram-bot-development.html">
     <link rel="icon" type="image/x-icon" href="favicon.ico">
-    <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
+    <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
     <link rel="apple-touch-icon" href="favicon.png">
+    <meta name="robots" content="max-image-preview:large">
     <meta name="theme-color" content="#060606">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="CodeFrom">
     <meta property="og:title" content="Custom Telegram Bot Development | CodeFrom">
-    <meta property="og:description" content="CodeFrom develops custom Telegram bots for business workflows, with tailored features and post-launch support. View projects and starting prices.">
+    <meta property="og:description" content="Custom Telegram bots from $5 for bookings, payments and database integration. See how CodeFrom built a sports booking bot and a voice generator.">
     <meta property="og:url" content="https://codefrom.team/telegram-bot-development.html">
     <meta property="og:image" content="https://codefrom.team/assets/og-image.webp">
     <meta property="og:image:alt" content="CodeFrom">
@@ -58,17 +59,19 @@
       "@id": "https://codefrom.team/telegram-bot-development.html#service",
       "name": "Custom Telegram Bot Development",
       "serviceType": "Telegram bot development",
-      "description": "CodeFrom develops custom Telegram bots for business workflows, with tailored features and post-launch support. View projects and starting prices.",
+      "description": "Custom Telegram bots from $5 for bookings, payments and database integration. See how CodeFrom built a sports booking bot and a voice generator.",
       "url": "https://codefrom.team/telegram-bot-development.html",
       "provider": {
         "@id": "https://codefrom.team/#organization"
       },
       "offers": {
         "@type": "Offer",
-        "priceCurrency": "USD",
-        "price": "5",
-        "url": "https://codefrom.team/telegram-bot-development.html",
-        "availability": "https://schema.org/InStock"
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "priceCurrency": "USD",
+          "minPrice": "5"
+        },
+        "url": "https://codefrom.team/telegram-bot-development.html"
       }
     }
     </script>
@@ -92,6 +95,23 @@
       ]
     }
     </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "@id": "https://codefrom.team/telegram-bot-development.html#webpage",
+      "url": "https://codefrom.team/telegram-bot-development.html",
+      "name": "Custom Telegram Bot Development | CodeFrom",
+      "description": "Custom Telegram bots from $5 for bookings, payments and database integration. See how CodeFrom built a sports booking bot and a voice generator.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://codefrom.team/#website"
+      },
+      "mainEntity": {
+        "@id": "https://codefrom.team/telegram-bot-development.html#service"
+      }
+    }
+    </script>
 </head>
 <body class="service-page">
     <header>
@@ -112,7 +132,7 @@
         <section class="service-page-hero">
             <div class="container">
                 <nav class="service-page-breadcrumbs" aria-label="Breadcrumb">
-                    <a href="index.html">Home</a>
+                    <a href="./">Home</a>
                     <span class="breadcrumb-sep" aria-hidden="true">/</span>
                     <span aria-current="page">Telegram bot development</span>
                 </nav>
@@ -130,15 +150,15 @@
                 <div class="service-page-grid">
                 <article class="service-page-card">
                     <h3>Custom functionality</h3>
-                    <p>Bot features are planned around the tasks and workflow you need to support.</p>
+                    <p>For a booking bot, a customer can choose a court, pick an available time and confirm the reservation in Telegram.</p>
                 </article>
                 <article class="service-page-card">
                     <h3>Project integrations</h3>
-                    <p>Bots can connect with databases and payment gateways where your project requires them.</p>
+                    <p>A database keeps track of available slots. A payment gateway lets the bot check payment status before confirming a booking.</p>
                 </article>
                 <article class="service-page-card">
                     <h3>Support after launch</h3>
-                    <p>We can continue supporting the bot after development.</p>
+                    <p>After launch, we can update the booking steps, adjust messages and help resolve issues with payment or database connections.</p>
                 </article>
                 </div>
             </div>
@@ -395,8 +415,8 @@
     </main>
     <footer>
         <div class="container footer-inner">
-            <a class="footer-logo" href="index.html"><span class="footer-logo-box">&lt;/&gt;</span><span>CodeFrom</span></a>
-            <p class="footer-tagline">CodeFrom develops custom Telegram bots for business workflows, with tailored features and post-launch support. View projects and starting prices.</p>
+            <a class="footer-logo" href="./"><span class="footer-logo-box">&lt;/&gt;</span><span>CodeFrom</span></a>
+            <p class="footer-tagline">Custom Telegram bots from $5 for bookings, payments and database integration. See how CodeFrom built a sports booking bot and a voice generator.</p>
             <nav class="footer-nav" aria-label="Footer">
                 <a href="website-development.html">Website development</a>
                 <a href="telegram-bot-development.html">Telegram bot development</a>
@@ -407,6 +427,6 @@
             </nav>
         </div>
     </footer>
-    <script src="script.js?v=20261222-fix4"></script>
+    <script src="script.js?v=20261224-snow"></script>
 </body>
 </html>

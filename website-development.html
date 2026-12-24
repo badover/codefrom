@@ -3,21 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Business Website Development | CodeFrom</title>
-    <meta name="description" content="CodeFrom builds responsive business websites and landing pages with custom design, database and payment integrations, and post-launch support.">
+    <title>Business Website and Landing Page Development | CodeFrom</title>
+    <meta name="description" content="Business websites and landing pages from $20. Explore CodeFrom projects with responsive layouts, database connections and online payments.">
     <link rel="canonical" href="https://codefrom.team/website-development.html">
     <link rel="alternate" hreflang="en" href="https://codefrom.team/website-development.html">
     <link rel="alternate" hreflang="ru" href="https://codefrom.team/ru-website-development.html">
     <link rel="alternate" hreflang="es" href="https://codefrom.team/es-desarrollo-web.html">
     <link rel="alternate" hreflang="x-default" href="https://codefrom.team/website-development.html">
     <link rel="icon" type="image/x-icon" href="favicon.ico">
-    <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
+    <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
     <link rel="apple-touch-icon" href="favicon.png">
+    <meta name="robots" content="max-image-preview:large">
     <meta name="theme-color" content="#060606">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="CodeFrom">
-    <meta property="og:title" content="Business Website Development | CodeFrom">
-    <meta property="og:description" content="CodeFrom builds responsive business websites and landing pages with custom design, database and payment integrations, and post-launch support.">
+    <meta property="og:title" content="Business Website and Landing Page Development | CodeFrom">
+    <meta property="og:description" content="Business websites and landing pages from $20. Explore CodeFrom projects with responsive layouts, database connections and online payments.">
     <meta property="og:url" content="https://codefrom.team/website-development.html">
     <meta property="og:image" content="https://codefrom.team/assets/og-image.webp">
     <meta property="og:image:alt" content="CodeFrom">
@@ -58,17 +59,19 @@
       "@id": "https://codefrom.team/website-development.html#service",
       "name": "Business Website Development",
       "serviceType": "Website development",
-      "description": "CodeFrom builds responsive business websites and landing pages with custom design, database and payment integrations, and post-launch support.",
+      "description": "Business websites and landing pages from $20. Explore CodeFrom projects with responsive layouts, database connections and online payments.",
       "url": "https://codefrom.team/website-development.html",
       "provider": {
         "@id": "https://codefrom.team/#organization"
       },
       "offers": {
         "@type": "Offer",
-        "priceCurrency": "USD",
-        "price": "20",
-        "url": "https://codefrom.team/website-development.html",
-        "availability": "https://schema.org/InStock"
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "priceCurrency": "USD",
+          "minPrice": "20"
+        },
+        "url": "https://codefrom.team/website-development.html"
       }
     }
     </script>
@@ -92,6 +95,23 @@
       ]
     }
     </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "@id": "https://codefrom.team/website-development.html#webpage",
+      "url": "https://codefrom.team/website-development.html",
+      "name": "Business Website and Landing Page Development | CodeFrom",
+      "description": "Business websites and landing pages from $20. Explore CodeFrom projects with responsive layouts, database connections and online payments.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://codefrom.team/#website"
+      },
+      "mainEntity": {
+        "@id": "https://codefrom.team/website-development.html#service"
+      }
+    }
+    </script>
 </head>
 <body class="service-page">
     <header>
@@ -112,7 +132,7 @@
         <section class="service-page-hero">
             <div class="container">
                 <nav class="service-page-breadcrumbs" aria-label="Breadcrumb">
-                    <a href="index.html">Home</a>
+                    <a href="./">Home</a>
                     <span class="breadcrumb-sep" aria-hidden="true">/</span>
                     <span aria-current="page">Website development</span>
                 </nav>
@@ -130,15 +150,15 @@
                 <div class="service-page-grid">
                 <article class="service-page-card">
                     <h3>Business websites</h3>
-                    <p>Responsive websites designed around your business and customers.</p>
+                    <p>Give each service its own page so visitors can compare options, see examples and contact your team from a phone or desktop.</p>
                 </article>
                 <article class="service-page-card">
                     <h3>Landing pages</h3>
-                    <p>Focused pages for presenting a service, product or offer.</p>
+                    <p>For a single offer, put the benefits, price and enquiry form on one page. Visitors can request a quote without navigating a full site.</p>
                 </article>
                 <article class="service-page-card">
                     <h3>Integrations and support</h3>
-                    <p>Database and payment gateway integrations, plus support after launch.</p>
+                    <p>Connect forms to a database to keep track of requests, or add a payment gateway for online orders. We also provide support after launch.</p>
                 </article>
                 </div>
             </div>
@@ -219,7 +239,7 @@
                 <div class="project-joyrent-card">
                     <div class="joyrent-card-inner">
                         <div class="joyrent-video-wrap">
-                            <video loop muted playsinline preload="metadata" poster="assets/joyrent-poster.webp">
+                            <video loop muted playsinline preload="none" poster="assets/joyrent-poster.webp">
                                 <source src="assets/joyrent.mp4" type="video/mp4">
                             </video>
                         </div>
@@ -275,8 +295,8 @@
     </main>
     <footer>
         <div class="container footer-inner">
-            <a class="footer-logo" href="index.html"><span class="footer-logo-box">&lt;/&gt;</span><span>CodeFrom</span></a>
-            <p class="footer-tagline">CodeFrom builds responsive business websites and landing pages with custom design, database and payment integrations, and post-launch support.</p>
+            <a class="footer-logo" href="./"><span class="footer-logo-box">&lt;/&gt;</span><span>CodeFrom</span></a>
+            <p class="footer-tagline">Business websites and landing pages from $20. Explore CodeFrom projects with responsive layouts, database connections and online payments.</p>
             <nav class="footer-nav" aria-label="Footer">
                 <a href="website-development.html">Website development</a>
                 <a href="telegram-bot-development.html">Telegram bot development</a>
@@ -287,6 +307,6 @@
             </nav>
         </div>
     </footer>
-    <script src="script.js?v=20261222-fix4"></script>
+    <script src="script.js?v=20261224-snow"></script>
 </body>
 </html>

@@ -3,21 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Desarrollo web para empresas | CodeFrom</title>
-    <meta name="description" content="CodeFrom crea sitios web y landing pages adaptables con diseño personalizado, integración de bases de datos y pagos, y soporte tras el lanzamiento.">
+    <title>Desarrollo de sitios web y landing pages para empresas | CodeFrom</title>
+    <meta name="description" content="Diseñamos sitios web y landing pages desde $20, adaptados a móviles y con opciones de pago en línea. Consulta ejemplos de proyectos de CodeFrom.">
     <link rel="canonical" href="https://codefrom.team/es-desarrollo-web.html">
     <link rel="alternate" hreflang="en" href="https://codefrom.team/website-development.html">
     <link rel="alternate" hreflang="ru" href="https://codefrom.team/ru-website-development.html">
     <link rel="alternate" hreflang="es" href="https://codefrom.team/es-desarrollo-web.html">
     <link rel="alternate" hreflang="x-default" href="https://codefrom.team/website-development.html">
     <link rel="icon" type="image/x-icon" href="favicon.ico">
-    <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
+    <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
     <link rel="apple-touch-icon" href="favicon.png">
+    <meta name="robots" content="max-image-preview:large">
     <meta name="theme-color" content="#060606">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="CodeFrom">
-    <meta property="og:title" content="Desarrollo web para empresas | CodeFrom">
-    <meta property="og:description" content="CodeFrom crea sitios web y landing pages adaptables con diseño personalizado, integración de bases de datos y pagos, y soporte tras el lanzamiento.">
+    <meta property="og:title" content="Desarrollo de sitios web y landing pages para empresas | CodeFrom">
+    <meta property="og:description" content="Diseñamos sitios web y landing pages desde $20, adaptados a móviles y con opciones de pago en línea. Consulta ejemplos de proyectos de CodeFrom.">
     <meta property="og:url" content="https://codefrom.team/es-desarrollo-web.html">
     <meta property="og:image" content="https://codefrom.team/assets/og-image-es.webp">
     <meta property="og:image:alt" content="CodeFrom">
@@ -58,17 +59,19 @@
       "@id": "https://codefrom.team/es-desarrollo-web.html#service",
       "name": "Desarrollo web para empresas",
       "serviceType": "Desarrollo web",
-      "description": "CodeFrom crea sitios web y landing pages adaptables con diseño personalizado, integración de bases de datos y pagos, y soporte tras el lanzamiento.",
+      "description": "Diseñamos sitios web y landing pages desde $20, adaptados a móviles y con opciones de pago en línea. Consulta ejemplos de proyectos de CodeFrom.",
       "url": "https://codefrom.team/es-desarrollo-web.html",
       "provider": {
         "@id": "https://codefrom.team/#organization"
       },
       "offers": {
         "@type": "Offer",
-        "priceCurrency": "USD",
-        "price": "20",
-        "url": "https://codefrom.team/es-desarrollo-web.html",
-        "availability": "https://schema.org/InStock"
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "priceCurrency": "USD",
+          "minPrice": "20"
+        },
+        "url": "https://codefrom.team/es-desarrollo-web.html"
       }
     }
     </script>
@@ -90,6 +93,23 @@
           "item": "https://codefrom.team/es-desarrollo-web.html"
         }
       ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "@id": "https://codefrom.team/es-desarrollo-web.html#webpage",
+      "url": "https://codefrom.team/es-desarrollo-web.html",
+      "name": "Desarrollo de sitios web y landing pages para empresas | CodeFrom",
+      "description": "Diseñamos sitios web y landing pages desde $20, adaptados a móviles y con opciones de pago en línea. Consulta ejemplos de proyectos de CodeFrom.",
+      "inLanguage": "es",
+      "isPartOf": {
+        "@id": "https://codefrom.team/#website"
+      },
+      "mainEntity": {
+        "@id": "https://codefrom.team/es-desarrollo-web.html#service"
+      }
     }
     </script>
 </head>
@@ -130,15 +150,15 @@
                 <div class="service-page-grid">
                 <article class="service-page-card">
                     <h3>Sitios web para empresas</h3>
-                    <p>Sitios adaptables diseñados para las necesidades de tu empresa y tus clientes.</p>
+                    <p>Si ofreces varios servicios, cada uno puede tener su propia página con precios, ejemplos de trabajos y un formulario de contacto.</p>
                 </article>
                 <article class="service-page-card">
                     <h3>Landing pages</h3>
-                    <p>Páginas para presentar un servicio, producto u oferta.</p>
+                    <p>Para una oferta concreta, una landing page reúne las ventajas, el precio y el formulario de solicitud en una sola página.</p>
                 </article>
                 <article class="service-page-card">
                     <h3>Integraciones y soporte</h3>
-                    <p>Integración de bases de datos y pasarelas de pago, con soporte tras el lanzamiento.</p>
+                    <p>Podemos guardar las solicitudes en una base de datos e integrar una pasarela de pago para los pedidos en línea. Ofrecemos soporte tras el lanzamiento.</p>
                 </article>
                 </div>
             </div>
@@ -219,7 +239,7 @@
                 <div class="project-joyrent-card">
                     <div class="joyrent-card-inner">
                         <div class="joyrent-video-wrap">
-                            <video loop muted playsinline preload="metadata" poster="assets/joyrent-poster.webp">
+                            <video loop muted playsinline preload="none" poster="assets/joyrent-poster.webp">
                                 <source src="assets/joyrent.mp4" type="video/mp4">
                             </video>
                         </div>
@@ -276,7 +296,7 @@
     <footer>
         <div class="container footer-inner">
             <a class="footer-logo" href="es.html"><span class="footer-logo-box">&lt;/&gt;</span><span>CodeFrom</span></a>
-            <p class="footer-tagline">CodeFrom crea sitios web y landing pages adaptables con diseño personalizado, integración de bases de datos y pagos, y soporte tras el lanzamiento.</p>
+            <p class="footer-tagline">Diseñamos sitios web y landing pages desde $20, adaptados a móviles y con opciones de pago en línea. Consulta ejemplos de proyectos de CodeFrom.</p>
             <nav class="footer-nav" aria-label="Footer">
                 <a href="es-desarrollo-web.html">Desarrollo web</a>
                 <a href="es-bots-telegram.html">Desarrollo de bots de Telegram</a>
@@ -287,6 +307,6 @@
             </nav>
         </div>
     </footer>
-    <script src="script.js?v=20261222-fix4"></script>
+    <script src="script.js?v=20261224-snow"></script>
 </body>
 </html>
